@@ -6,8 +6,9 @@
 
 import { debuglog } from 'node:util';
 
-import { JsonPointer } from 'json-ptr';
 import OpenApiTransformerBase from 'openapi-transformer-base';
+
+import { getJsonPointer } from './lib/json-pointer.js';
 
 const debug = debuglog('inline-non-object-schemas');
 
@@ -107,8 +108,8 @@ export default class InlineNonObjectSchemaTransformer
     const optResolve = this.#resolveRef;
     if (!optResolve) {
       this.#resolveRef = function resolveRef($ref) {
-        // JsonPointer.get would throw for non-local refs
-        return $ref[0] === '#' ? JsonPointer.get(openapi, $ref) : undefined;
+        // getJsonPointer would throw for non-local refs
+        return $ref[0] === '#' ? getJsonPointer(openapi, $ref) : undefined;
       };
     }
 

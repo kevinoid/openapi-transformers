@@ -4,13 +4,12 @@
  * @module "openapi-transformers/rename-components.js"
  */
 
-// Note: Undocumented functions which are part of the public API:
-// https://github.com/flitbit/json-ptr/issues/29
+import OpenApiTransformerBase from 'openapi-transformer-base';
+
 import {
   decodeUriFragmentIdentifier,
   encodeUriFragmentIdentifier,
-} from 'json-ptr';
-import OpenApiTransformerBase from 'openapi-transformer-base';
+} from './lib/json-pointer.js';
 
 // https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.1.0.md#fixed-fields-6
 const componentFieldNames = [
