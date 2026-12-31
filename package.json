@@ -74,7 +74,7 @@
   "scripts": {
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -u",
     "clean": "rimraf coverage && rimraf doc",
-    "check-deps": "npm exec npm-deprecated-check -- current --verbose --failfast --ignore json-ptr",
+    "check-deps": "npm exec npm-deprecated-check -- current --verbose --failfast",
     "doc": "npm run doc-js && npm run doc-spec",
     "doc-js": "rimraf doc/api && jsdoc -c jsdoc.conf.json .",
     "doc-spec": "rimraf doc/spec && mkdir doc/spec && mocha --reporter doc --recursive test | nodecat doc-src/spec/header.xhtml - doc-src/spec/footer.xhtml > doc/spec/index.xhtml",
@@ -94,7 +94,6 @@
   "dependencies": {
     "@kevinoid/dotnet-identifier-case": "^1.0.0",
     "fast-json-stable-stringify": "^2.1.0",
-    "json-ptr": "^3.0.1",
     "json-schema-intersect": "^0.1.0",
     "openapi-transformer-base": "^1.1.0"
   },

@@ -4,11 +4,9 @@
  * @module "openapi-transformers/ref-path-parameters.js"
  */
 
-// Note: Undocumented function which is part of the public API:
-// https://github.com/flitbit/json-ptr/issues/29
-import { encodeUriFragmentIdentifier } from 'json-ptr';
 import OpenApiTransformerBase from 'openapi-transformer-base';
 
+import { encodeUriFragmentIdentifier } from './lib/json-pointer.js';
 import MatchingParameterManager from './lib/matching-parameter-manager.js';
 
 const parameterManagerSymbol = Symbol('parameterManager');
